@@ -4,7 +4,7 @@
 
 The site can deploy to Vercel now with signup closed. Activating collection requires the actual domain, sender identity, operator information, Buttondown credentials, and Turnstile keys. No invented business address or placeholder sender is published as real.
 
-Initial handoff: the project is linked to [314yushs-projects / lommi-site](https://vercel.com/314yushs-projects/lommi-site). Deployment is staged in the Production environment with `WAITLIST_ENABLED=false`, Vercel Authentication enabled, and no domain promotion. GitHub is not connected yet. This is a review deployment, not an active public signup launch. CLI 68.0.0 was used temporarily; the globally installed older CLI was not changed.
+As of December 1, 2026, [314yush/lommi](https://github.com/314yush/lommi) is connected to [314yushs-projects / lommi-site](https://vercel.com/314yushs-projects/lommi-site). The production branch is `main`, the framework is Next.js, the root directory is `.`, and the project runtime is Node 22. Git pushes trigger Vercel deployments and the GitHub verification workflow. `WAITLIST_ENABLED=false` is configured in both Production and Preview. Vercel Authentication remains enabled; no custom domain or live signup service has been activated. CLI 68.0.0 was used temporarily; the globally installed older CLI was not changed.
 
 The phone is the robot's head: user-owned camera and screen, held by the arm. The custom Lommi OS is described as the software system being built, not as an operating system that users must flash onto their phones. Phone compatibility and connection details remain open.
 
@@ -48,7 +48,7 @@ Add the chosen domain in Vercel Project → Settings → Domains and apply exact
 
 Set these variables in Vercel's **Production** environment, then redeploy:
 
-The first review deployment has a deployment-level `WAITLIST_ENABLED=false` override. For activation, deploy from the configured Git integration or run the CLI without that override so the project's production variables take effect. Then promote the verified production deployment to the selected domain.
+For activation, change the project's Production `WAITLIST_ENABLED` value to `true` after the required settings and delivery checks are complete, then redeploy through the Git integration. Keep Preview disabled. Earlier CLI review deployments also had a deployment-level `false` override; do not reuse that override when activating the production site.
 
 | Variable | Meaning |
 | --- | --- |
@@ -69,12 +69,9 @@ The private values must never be prefixed `NEXT_PUBLIC_`. Preview deployments ke
 
 The directory is self-contained. Keep the unrelated cooking application's files outside this repository. The source archive excludes env files, dependencies, build outputs and platform account links.
 
-1. Select the GitHub owner and repository name; default to private until public source is intended.
-2. Create an empty repository and push the prepared local branch. Do not overwrite an existing repository.
-3. Connect that repository through Vercel's Git integration. Node 22, framework Next.js, root `.`.
-4. Select the intended production branch explicitly; PR branches get review deployments.
-5. Require the `verify` GitHub check before merging. Configure Vercel Deployment Checks if the plan supports release gating; a green GitHub check alone does not automatically hold an independent Vercel deployment.
-6. Keep deployment protection enabled on review URLs. A `noindex` tag is not authentication.
+The supplied public repository is connected and `main` is the production branch. No existing repository content was overwritten: the repository was empty before the initial push. The local `main` branch tracks `origin/main`.
+
+Use feature branches and pull requests for subsequent changes. Require the `verify` GitHub check before merging if branch rules are configured. Configure Vercel Deployment Checks if the plan supports release gating; a green GitHub check alone does not automatically hold an independent Vercel deployment. Keep deployment protection enabled on review URLs. A `noindex` tag is not authentication.
 
 The included GitHub Action only validates the site. Do not add a second automatic deploy workflow on top of Vercel's native integration. No Vercel token is needed in GitHub for this arrangement. Source: [Vercel GitHub integration](https://vercel.com/docs/git/vercel-for-github).
 

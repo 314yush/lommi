@@ -26,7 +26,9 @@ The API tests use mocked providers and send no email. No production account cred
 
 ## Deployment
 
-Push this directory as its own GitHub repository. Import it into Vercel as Next.js with Node 22 and Root Directory `.`. If it is instead committed within the larger CookCam repository, set Root Directory to `lommi-site`. Use Vercel's Git integration for deployments; this repository's GitHub workflow runs verification, not a second deploy pipeline.
+Source lives in [314yush/lommi](https://github.com/314yush/lommi), with `main` connected to the [Lommi Vercel project](https://vercel.com/314yushs-projects/lommi-site). Pushes to `main` trigger production deployments; other branches receive preview deployments. The project uses Next.js, Node 22 and repository root `.`. GitHub Actions runs verification, not a second deploy pipeline.
+
+The current deployment remains protected by Vercel Authentication, with `WAITLIST_ENABLED=false` in Production and Preview. A custom domain and live signup configuration are still required before public launch.
 
 Configure the domain, sender, legal details, and production environment variables using [the launch runbook](docs/LAUNCH.md). Preview environments always disable live signup. `WAITLIST_ENABLED=true` only opens collection when all required settings exist. Unconfigured and preview deployments tell crawlers not to index them; `noindex` is not access control.
 

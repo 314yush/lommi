@@ -39,6 +39,12 @@ export function Waitlist({ enabled, siteKey, newsletterUrl }: Props) {
     try {
       const response = await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.get('email'), country: form.get('country'), consent: form.get('consent') === 'on', website: form.get('website') || '', token }), signal: AbortSignal.timeout(25000) });
       const data = await response.json();
+      if (response.status === 202 && widgetId.current !== null) {
+        // Remove the widget before replacing its container with the inbox view.
+        // Cleanup must never turn an accepted subscription into a UI failure.
+        try { window.turnstile?.remove(widgetId.current); } catch { /* Best-effort third-party cleanup. */ }
+        widgetId.current = null;
+      }
       setMessage(typeof data.message === 'string' ? data.message : 'Please try again later.');
       setStatus(response.status === 202 ? 'success' : 'error');
     } catch { setStatus('error'); setMessage('We could not reach the signup service. Please try again.'); }

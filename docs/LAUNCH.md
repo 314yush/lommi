@@ -4,6 +4,8 @@
 
 The site can deploy to Vercel now with signup closed. Activating collection requires the actual domain, sender identity, operator information, Buttondown credentials, and Turnstile keys. No invented business address or placeholder sender is published as real.
 
+Initial handoff: the project is linked to [314yushs-projects / lommi-site](https://vercel.com/314yushs-projects/lommi-site). Deployment is staged in the Production environment with `WAITLIST_ENABLED=false`, Vercel Authentication enabled, and no domain promotion. GitHub is not connected yet. This is a review deployment, not an active public signup launch. CLI 68.0.0 was used temporarily; the globally installed older CLI was not changed.
+
 The phone is the robot's head: user-owned camera and screen, held by the arm. The custom Lommi OS is described as the software system being built, not as an operating system that users must flash onto their phones. Phone compatibility and connection details remain open.
 
 ## The flow
@@ -45,6 +47,8 @@ Only the Vercel-controlled `x-vercel-forwarded-for` header is trusted when `VERC
 Add the chosen domain in Vercel Project → Settings → Domains and apply exactly the DNS records Vercel supplies. Pick one canonical hostname and redirect the other to it. Set `APP_ORIGIN` to its HTTPS origin without a path. Use the same hostname in Turnstile. Add the email provider's exact DNS records separately; do not guess DKIM or SPF values, and do not create multiple SPF records for one hostname.
 
 Set these variables in Vercel's **Production** environment, then redeploy:
+
+The first review deployment has a deployment-level `WAITLIST_ENABLED=false` override. For activation, deploy from the configured Git integration or run the CLI without that override so the project's production variables take effect. Then promote the verified production deployment to the selected domain.
 
 | Variable | Meaning |
 | --- | --- |

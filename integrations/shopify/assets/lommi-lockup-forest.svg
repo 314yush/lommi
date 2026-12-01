@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="210" viewBox="0 0 750 210" role="img" aria-label="Lommi — kitchen companion"><title>Lommi — kitchen companion</title><g transform="translate(10 20) scale(1.15)"><g fill="#173D35" fill-rule="evenodd"><path d="M35 72L77 28C84 20 93 21 99 27C105 33 106 40 98 48L56 90ZM82.2 36a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0 -9.6 0Z"/><path d="M56 116L34 94C27 87 27 80 34 74C41 68 48 71 54 77L91 116ZM37.2 84a4.8 4.8 0 1 0 9.6 0a4.8 4.8 0 1 0 -9.6 0Z"/><path d="M20 143C20 127 33 118 51 118H94C112 118 125 127 125 143Q125 148 120 148H25Q20 148 20 143Z"/><path d="M113 14H135C144 14 149 20 149 29V34C149 43 144 48 135 48H113C104 48 99 43 99 34V29C99 20 104 14 113 14ZM127 31a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z" transform="rotate(7 124 31)"/></g></g><g transform="translate(210 22)"><g fill="none" stroke="#173D35" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 25V128Q16 150 34 150"/>
+    <circle cx="119" cy="111" r="39"/>
+    <path d="M208 150V98C208 66 256 66 256 98V150M256 98C256 66 304 66 304 98V150"/>
+    <path d="M352 150V98C352 66 400 66 400 98V150M400 98C400 66 448 66 448 98V150"/>
+    <path d="M496 86V150"/></g><circle cx="496" cy="32" r="16" fill="#173D35"/></g></svg>

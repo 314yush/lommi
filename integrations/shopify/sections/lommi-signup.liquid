@@ -1,0 +1,168 @@
+{{ 'lommi-signup.css' | asset_url | stylesheet_tag }}
+{% comment %}
+  Focused Lommi newsletter page. Reuses Horizon's native customer form block.
+  @example
+  Assigned through page.lommi-signup.json.
+{% endcomment %}
+{% render 'contrast-override',
+  background_color: section.settings.background_color,
+  text_color: section.settings.text_color,
+  section_id: section.id
+%}
+<section class="lommi-signup color-custom-{{ section.id }}" aria-labelledby="LommiTitle-{{ section.id }}"
+  style="--lommi-surface: {{ section.settings.surface_color }}; --lommi-accent: {{ section.settings.accent_color }};">
+  <div class="lommi-signup__inner">
+    <header class="lommi-signup__header">
+      <a class="lommi-signup__brand" href="{{ section.settings.home_url }}" aria-label="{{ 'lommi_signup.home' | t }}">
+        {% if section.settings.logo != blank %}
+          {{ section.settings.logo | image_url: width: 400 | image_tag: width: 150, class: 'lommi-signup__logo', alt: 'Lommi', loading: 'eager' }}
+        {% else %}
+          <img class="lommi-signup__logo" src="{{ 'lommi-lockup-forest.svg' | asset_url }}" width="150" height="42" alt="Lommi">
+        {% endif %}
+      </a>
+      <a class="lommi-signup__back" href="{{ section.settings.home_url }}">{{ section.settings.back_label | escape }} <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="lommi-signup__grid">
+      <div class="lommi-signup__story">
+        <p class="lommi-signup__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        <h1 id="LommiTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
+        <div class="lommi-signup__intro">{{ section.settings.intro }}</div>
+        <ul class="lommi-signup__benefits" role="list">
+          {% if section.settings.benefit_one != blank %}<li><span aria-hidden="true">01</span>{{ section.settings.benefit_one | escape }}</li>{% endif %}
+          {% if section.settings.benefit_two != blank %}<li><span aria-hidden="true">02</span>{{ section.settings.benefit_two | escape }}</li>{% endif %}
+          {% if section.settings.benefit_three != blank %}<li><span aria-hidden="true">03</span>{{ section.settings.benefit_three | escape }}</li>{% endif %}
+        </ul>
+      </div>
+      <div class="lommi-signup__card">
+        <p class="lommi-signup__eyebrow">{{ section.settings.form_eyebrow | escape }}</p>
+        <h2>{{ section.settings.form_heading | escape }}</h2>
+        <p class="lommi-signup__description">{{ section.settings.form_description | escape }}</p>
+        {% content_for 'block', type: 'email-signup', id: 'signup' %}
+        <p class="lommi-signup__note">{{ section.settings.note | escape }}</p>
+        <a class="lommi-signup__privacy" href="{{ section.settings.privacy_url }}">{{ 'lommi_signup.privacy' | t }}</a>
+      </div>
+    </div>
+    <footer class="lommi-signup__footer">
+      <p>{{ section.settings.footer_text | escape }}</p>
+      <a href="{{ section.settings.preorder_url }}">{{ section.settings.preorder_label | escape }} <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:lommi_signup.section",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:lommi_signup.logo"
+    },
+    {
+      "type": "url",
+      "id": "home_url",
+      "label": "t:lommi_signup.home_url"
+    },
+    {
+      "type": "text",
+      "id": "back_label",
+      "label": "t:lommi_signup.back_label"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:lommi_signup.eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:lommi_signup.heading"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:lommi_signup.intro"
+    },
+    {
+      "type": "text",
+      "id": "benefit_one",
+      "label": "t:lommi_signup.benefit_one"
+    },
+    {
+      "type": "text",
+      "id": "benefit_two",
+      "label": "t:lommi_signup.benefit_two"
+    },
+    {
+      "type": "text",
+      "id": "benefit_three",
+      "label": "t:lommi_signup.benefit_three"
+    },
+    {
+      "type": "text",
+      "id": "form_eyebrow",
+      "label": "t:lommi_signup.form_eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "t:lommi_signup.form_heading"
+    },
+    {
+      "type": "textarea",
+      "id": "form_description",
+      "label": "t:lommi_signup.form_description"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "t:lommi_signup.note"
+    },
+    {
+      "type": "url",
+      "id": "privacy_url",
+      "label": "t:lommi_signup.privacy_url"
+    },
+    {
+      "type": "text",
+      "id": "footer_text",
+      "label": "t:lommi_signup.footer_text"
+    },
+    {
+      "type": "url",
+      "id": "preorder_url",
+      "label": "t:lommi_signup.preorder_url"
+    },
+    {
+      "type": "text",
+      "id": "preorder_label",
+      "label": "t:lommi_signup.preorder_label"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:lommi_signup.background_color",
+      "default": "#F5F2E9"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:lommi_signup.text_color",
+      "default": "#173D35"
+    },
+    {
+      "type": "color",
+      "id": "surface_color",
+      "label": "t:lommi_signup.surface_color",
+      "default": "#FFFEF9"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "t:lommi_signup.accent_color",
+      "default": "#BFD5C5"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,71 @@
+
+  .lommi-signup {
+    min-height: 100svh;
+    padding-inline: clamp(24px, 5vw, 80px);
+    font-family: var(--font-body--family);
+    color: var(--color-foreground);
+    background: var(--color-background);
+  }
+  .lommi-signup__inner { max-width: 1200px; margin-inline: auto; }
+  .lommi-signup__header, .lommi-signup__footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .lommi-signup__header { min-height: 108px; border-block-end: 1px solid rgb(var(--color-foreground-rgb) / .16); }
+  .lommi-signup__brand { display: inline-flex; min-height: 44px; align-items: center; }
+  .lommi-signup__logo { width: 150px; height: auto; display: block; }
+  .lommi-signup a { color: inherit; text-underline-offset: 5px; }
+  .lommi-signup a:focus-visible, .lommi-signup input:focus-visible, .lommi-signup button:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+  .lommi-signup__back { font-size: 14px; display: inline-flex; align-items: center; gap: 16px; min-height: 44px; }
+  .lommi-signup__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(48px, 7vw, 112px); align-items: start; padding-block: clamp(56px, 8vw, 112px); }
+  .lommi-signup__grid > * { min-width: 0; }
+  .lommi-signup__eyebrow { margin: 0 0 24px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .lommi-signup h1 { color: inherit; font-family: var(--font-heading--family); font-size: clamp(46px, 5.5vw, 78px); font-weight: 500; line-height: 1.04; letter-spacing: -.055em; margin: 0 0 28px; max-width: 11ch; text-wrap: balance; }
+  .lommi-signup__intro { max-width: 420px; font-size: 17px; line-height: 1.75; }
+  .lommi-signup__intro p { margin: 0; }
+  .lommi-signup__benefits { list-style: none; padding: 0; margin: 36px 0 0; max-width: 420px; }
+  .lommi-signup__benefits li { display: flex; align-items: baseline; gap: 20px; border-block-start: 1px solid rgb(var(--color-foreground-rgb) / .16); padding-block: 16px; font-size: 14px; }
+  .lommi-signup__benefits li span { font-size: 11px; flex: 0 0 20px; }
+  .lommi-signup__card { background: var(--lommi-surface); border: 1px solid rgb(var(--color-foreground-rgb) / .16); border-radius: 28px; padding: clamp(28px, 3.5vw, 48px); box-shadow: 0 14px 48px rgb(var(--color-foreground-rgb) / .035); }
+  .lommi-signup__card .lommi-signup__eyebrow { display: inline-block; background: var(--lommi-accent); padding: 8px 10px; border-radius: 6px; font-size: 10px; margin-block-end: 24px; }
+  .lommi-signup h2 { color: inherit; font-family: var(--font-heading--family); font-size: clamp(26px, 2.3vw, 34px); line-height: 1.18; letter-spacing: -.04em; font-weight: 500; margin: 0 0 18px; text-wrap: balance; }
+  .lommi-signup__description { font-size: 15px; line-height: 1.7; margin: 0 0 28px; }
+  .lommi-signup .email-signup-block { min-width: 0; }
+  .lommi-signup .email-signup__input-group { flex-direction: column; align-items: stretch; gap: 10px; }
+  .lommi-signup .email-signup__input-group label { font-size: 13px; align-self: start; font-weight: 600; }
+  .lommi-signup .email-signup__input { width: 100%; min-height: 54px; padding: 14px 16px; font-size: 16px; }
+  .lommi-signup .email-signup__button { width: 100%; min-height: 54px; margin-block-start: 24px; padding: 14px 16px; font-size: 14px; border-radius: 100px; }
+  .lommi-signup .email-signup__message { margin-block-start: 20px; line-height: 1.6; font-size: 14px; }
+  .lommi-signup__note { font-size: 12px; line-height: 1.7; margin: 20px 0 10px; }
+  .lommi-signup__privacy { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; text-decoration: underline; }
+  .lommi-signup__footer { border-block-start: 1px solid rgb(var(--color-foreground-rgb) / .16); padding-block: 24px; font-size: 12px; line-height: 1.6; }
+  .lommi-signup__footer p { margin: 0; }
+  .lommi-signup__footer a { min-height: 44px; display: inline-flex; align-items: center; gap: 16px; }
+  @media (max-width: 749px) {
+    .lommi-signup__header { min-height: 88px; gap: 16px; }
+    .lommi-signup__logo { width: 120px; }
+    .lommi-signup__back { font-size: 12px; gap: 8px; }
+    .lommi-signup__grid { grid-template-columns: 1fr; gap: 40px; padding-block: 48px; }
+    .lommi-signup__intro { font-size: 16px; }
+    .lommi-signup__card { border-radius: 22px; padding: 28px 24px; }
+    .lommi-signup__footer { flex-direction: column; align-items: flex-start; gap: 4px; }
+  }
+
+
+  .email-signup__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-block: 18px 0;
+    line-height: 1.6;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .email-signup__consent input {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    margin: 3px 0 0;
+    accent-color: currentColor;
+  }
+  .email-signup__consent a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }

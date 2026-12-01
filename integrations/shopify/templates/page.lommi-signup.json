@@ -1,0 +1,61 @@
+{
+  "layout": "lommi-signup",
+  "sections": {
+    "main": {
+      "type": "lommi-signup",
+      "settings": {
+        "home_url": "https://lommi-site.vercel.app",
+        "back_label": "Meet Lommi",
+        "eyebrow": "The Lommi letter",
+        "heading": "Good things are cooking.",
+        "intro": "<p>A little future for your kitchen. Follow the making of Lommi, a robot companion with an articulated arm that holds your own phone.</p>",
+        "benefit_one": "First looks at the robot and Lommi OS",
+        "benefit_two": "Build notes from behind the scenes",
+        "benefit_three": "News about the first pre-orders",
+        "form_eyebrow": "A seat at the table",
+        "form_heading": "Be here for the first batch.",
+        "form_description": "Get product reveals, build notes, and pre-order announcements in your inbox. Free to join. No account to create.",
+        "note": "Joining the list does not reserve a unit or place an order.",
+        "privacy_url": "https://lommi-site.vercel.app/privacy",
+        "footer_text": "A kitchen companion, built with intention.",
+        "preorder_url": "https://lommi-site.vercel.app/pre-order",
+        "preorder_label": "Explore the pre-order",
+        "background_color": "#F5F2E9",
+        "text_color": "#173D35",
+        "surface_color": "#FFFEF9",
+        "accent_color": "#BFD5C5"
+      },
+      "blocks": {
+        "signup": {
+          "type": "email-signup",
+          "static": true,
+          "settings": {
+            "require_consent": true,
+            "consent_text": "I’d like product and launch emails from Lommi. I can unsubscribe anytime.",
+            "show_email_label": true,
+            "success_message": "Thank you. Please check your inbox for a confirmation request.",
+            "heading": "",
+            "width": "fill",
+            "border_style": "all",
+            "input_style": "custom",
+            "border_width": 1,
+            "border_radius": 12,
+            "input_background_color": "#FFFEF9",
+            "input_text_color": "#173D35",
+            "input_border_color": "#668478",
+            "style_class": "button-custom",
+            "custom_button_background": "#173D35",
+            "custom_button_text": "#F5F2E9",
+            "custom_button_border": "#173D35",
+            "display_type": "text",
+            "label": "Sign up for updates",
+            "integrated_button": false
+          }
+        }
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -7,13 +7,13 @@ Confirmed by the owner on December 1, 2026:
 - Seller operates from **India**; intended first audience is North America.
 - **Shopify** for commerce. The Vercel landing page stays in place.
 
-Shopify is now connected: `bivm7g-0g.myshopify.com`. The store was verified empty and currently uses INR. Currency must change to USD before entering 119 as the product price. The product, hosted form, and payment setup remain unfinished. See [SHOPIFY-PRODUCT.md](SHOPIFY-PRODUCT.md) for the prepared copy and exact offer. Never interpret a successful build as a live signup/payment test.
+Shopify is now connected: `bivm7g-0g.myshopify.com`. The store was verified empty and currently uses INR. Currency must change to USD before entering 119 as the product price. An unpublished **Lommi updates** page now exists at the handle `lommi-updates`, assigned to `page.lommi-signup`. The Horizon theme extension and its desktop/mobile preview are prepared; email delivery and payment setup remain unfinished. See [SHOPIFY-PRODUCT.md](SHOPIFY-PRODUCT.md) for the prepared offer and [the theme notes](../integrations/shopify/README.md) for activation. Never interpret a successful build or screenshot as a live signup/payment test.
 
 ## One store, two visitor paths
 
 **Pre-order:** Lommi hero → `/pre-order` → Shopify product page with its pre-order app → Shopify checkout → Shopify order confirmation and order email.
 
-**Signup:** Lommi hero → `/signup` → Shopify Forms landing page → confirmation email → Shopify email-subscriber segment. A free signup is not a reservation. Marketing consent is separate from a paid order.
+**Signup:** Lommi hero → `/signup` → Shopify-hosted newsletter page → confirmation email → Shopify email-subscriber segment. A free signup is not a reservation. Marketing consent is separate from a paid order.
 
 The product-page handoff is deliberate: Shopify's pre-order selling plans do not support legacy cart permalinks. Let the app add the required selling plan and show its terms on the actual Shopify product page. No payment keys, custom checkout, customer passwords, or homemade order database are needed in this repo.
 
@@ -33,13 +33,13 @@ Other Indian gateways may accept international cards but may not support Shopify
 
 ## Create the email list in Shopify
 
-1. Install Shopify Forms and create an **inline email signup** form. Title: “Good things are cooking.” Ask for email; optionally add country and product interest.
-2. Describe product/build/pre-order marketing clearly and require the visitor's consent. Do not merge checkout/order consent with newsletter consent.
-3. Choose **Create landing page** and publish it at `/pages/lommi-updates`. Style the Shopify theme/form with Lommi ivory `#F5F2E9`, forest `#173D35`, and the approved logo.
-4. Enable marketing double opt-in in Shopify Notifications and verify the Forms app respects it. Show “Check your inbox to confirm” after submission. Do not claim confirmation if the app silently bypasses it.
-5. Test a controlled email through signup, confirmation, unsubscribe, and an intentional rejoin. Use Shopify's email-subscriber segment for campaigns; do not send to every customer record.
+1. Use the prepared native Shopify customer form on the **Lommi updates** page. It asks for email and includes a required, unchecked marketing-consent box. No Forms app is required for this version.
+2. Configure the real public operator details, privacy policy and sender. Keep checkout/order consent separate from newsletter consent.
+3. Enable marketing double opt-in in Shopify Notifications. Verify the actual pending/confirmed subscription states and confirmation message before opening the page.
+4. Publish the reviewed Horizon theme update only after the owner explicitly approves publication. Publish the currently hidden page when these settings are ready. The theme's approved Lommi logo, ivory/forest palette, text and links are editable.
+5. Test a controlled email through signup, confirmation, unsubscribe, and an intentional rejoin. Use Shopify's email-subscriber segment for campaigns; do not send to every customer record. Only then enable the Vercel signup flag and page handle.
 
-This removes the need for a separate Buttondown account. The original embedded Buttondown integration remains an optional alternative if an on-site form is preferred later. Shopify Forms runs on the Shopify store, not inside the Next.js page.
+This removes the need for a separate Buttondown account. The original embedded Buttondown integration remains an optional alternative if an on-site form is preferred later. The native Shopify form runs on the Shopify store, not inside the Next.js page. Shopify Forms is another possible option if richer survey fields or form analytics become necessary.
 
 ## Vercel configuration
 

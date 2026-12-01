@@ -2,13 +2,13 @@
 
 ## What is built
 
-The site can deploy to Vercel now with signup closed. Activating collection requires the actual domain, sender identity, operator information, Buttondown credentials, and Turnstile keys. No invented business address or placeholder sender is published as real.
+The site can deploy to Vercel now with signup closed. Use [CONVERSION-SETUP.md](CONVERSION-SETUP.md) for the shortest launch path. Shopify Forms is now the chosen hosted signup path; see the conversion guide. Optional hosted Buttondown signup needs the public newsletter username and operator details; the embedded form additionally needs API and Turnstile credentials. A custom domain is optional. No invented business address or placeholder sender is published as real.
 
-As of December 1, 2026, [314yush/lommi](https://github.com/314yush/lommi) is connected to [314yushs-projects / lommi-site](https://vercel.com/314yushs-projects/lommi-site). The production branch is `main`, the framework is Next.js, the root directory is `.`, and the project runtime is Node 22. Git pushes trigger Vercel deployments and the GitHub verification workflow. `WAITLIST_ENABLED=false` is configured in both Production and Preview. Vercel Authentication remains enabled; no custom domain or live signup service has been activated. CLI 68.0.0 was used temporarily; the globally installed older CLI was not changed.
+As of December 1, 2026, [314yush/lommi](https://github.com/314yush/lommi) is connected to [314yushs-projects / lommi-site](https://vercel.com/314yushs-projects/lommi-site). The production branch is `main`, the framework is Next.js, the root directory is `.`, and the project runtime is Node 22. Git pushes trigger Vercel deployments and the GitHub verification workflow. `WAITLIST_ENABLED=false` is configured in both Production and Preview. The production alias https://lommi-site.vercel.app is publicly accessible. Review deployment protection remains configured; no live signup service has been activated. CLI 68.0.0 was used temporarily; the globally installed older CLI was not changed.
 
 The phone is the robot's head: user-owned camera and screen, held by the arm. The custom Lommi OS is described as the software system being built, not as an operating system that users must flash onto their phones. Phone compatibility and connection details remain open.
 
-## The flow
+## The embedded form flow
 
 1. Visitor reads about the physical companion and planned software.
 2. Visitor enters email and country/region and explicitly checks email consent.
@@ -20,7 +20,7 @@ The phone is the robot's head: user-owned camera and screen, held by the arm. Th
 
 The provider is the subscriber source of truth. No custom database or auth system is needed here. Duplicate, blocked and opted-out addresses are preserved; the website does not overwrite subscriber status. A person who wants to rejoin uses the hosted subscription page. API responses never expose subscriber IDs, stored addresses, or membership status.
 
-## Buttondown setup
+## Optional Buttondown setup
 
 Create the Lommi newsletter, configure an authenticated sending domain, a monitored reply-to address, the real sender name and mailing address, and its confirmation email. Use a dedicated account or newsletter credential with only the access the service supports; store it in Vercel as `BUTTONDOWN_API_KEY`. Set the public `BUTTONDOWN_USERNAME` to the correct hosted newsletter slug.
 
@@ -44,7 +44,7 @@ Only the Vercel-controlled `x-vercel-forwarded-for` header is trusted when `VERC
 
 ## Domain and configuration
 
-Add the chosen domain in Vercel Project → Settings → Domains and apply exactly the DNS records Vercel supplies. Pick one canonical hostname and redirect the other to it. Set `APP_ORIGIN` to its HTTPS origin without a path. Use the same hostname in Turnstile. Add the email provider's exact DNS records separately; do not guess DKIM or SPF values, and do not create multiple SPF records for one hostname.
+You can use `APP_ORIGIN=https://lommi-site.vercel.app` now. To use a custom domain later, add the chosen domain in Vercel Project → Settings → Domains and apply exactly the DNS records Vercel supplies. Pick one canonical hostname and redirect the other to it. Set `APP_ORIGIN` to its HTTPS origin without a path. Use the same hostname in Turnstile. Add the email provider's exact DNS records separately; do not guess DKIM or SPF values, and do not create multiple SPF records for one hostname.
 
 Set these variables in Vercel's **Production** environment, then redeploy:
 
@@ -53,6 +53,7 @@ For activation, change the project's Production `WAITLIST_ENABLED` value to `tru
 | Variable | Meaning |
 | --- | --- |
 | `WAITLIST_ENABLED` | `true` only after service setup and review |
+| `WAITLIST_MODE` | `hosted` for the simplest launch, `embedded` for the form below |
 | `APP_ORIGIN` | Canonical HTTPS website origin |
 | `LEGAL_NAME` | Actual operator name |
 | `LEGAL_ADDRESS` | Actual business mailing address, displayed publicly |

@@ -6,9 +6,9 @@ import { type FormEvent, useCallback, useEffect, useRef, useState } from 'react'
 
 type Turnstile = { render: (container: HTMLElement, options: Record<string, unknown>) => string; reset: (id: string) => void; remove: (id: string) => void };
 declare global { interface Window { turnstile?: Turnstile } }
-type Props = { enabled: boolean; siteKey: string; newsletterUrl: string };
+type Props = { enabled: boolean; hosted?: boolean; siteKey: string; newsletterUrl: string; newsletterProvider?: string; interest?: 'updates' | 'preorder' };
 
-export function Waitlist({ enabled, siteKey, newsletterUrl }: Props) {
+export function Waitlist({ enabled, hosted = false, siteKey, newsletterUrl, newsletterProvider = 'Buttondown', interest = 'updates' }: Props) {
   const [token, setToken] = useState('');
   const [status, setStatus] = useState<'idle' | 'busy' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
@@ -37,7 +37,7 @@ export function Waitlist({ enabled, siteKey, newsletterUrl }: Props) {
     const form = new FormData(event.currentTarget);
     setStatus('busy'); setMessage('');
     try {
-      const response = await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.get('email'), country: form.get('country'), consent: form.get('consent') === 'on', website: form.get('website') || '', token }), signal: AbortSignal.timeout(25000) });
+      const response = await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.get('email'), country: form.get('country'), consent: form.get('consent') === 'on', website: form.get('website') || '', token, interest }), signal: AbortSignal.timeout(25000) });
       const data = await response.json();
       if (response.status === 202 && widgetId.current !== null) {
         // Remove the widget before replacing its container with the inbox view.
@@ -51,12 +51,14 @@ export function Waitlist({ enabled, siteKey, newsletterUrl }: Props) {
     finally { setToken(''); if (widgetId.current !== null) window.turnstile?.reset(widgetId.current); }
   }
 
-  if (!enabled) return <div className="signup-card closed-signup"><span className="small-orbit" aria-hidden="true">↗</span><p className="eyebrow">IN THE MAKING</p><h3>Early access opens soon.</h3><p>We’re getting the first chapter ready. Come back here to join the list for build notes and launch news.</p><div className="form-footnote">Free to join when it opens.<br />No payment or reservation today.</div></div>;
+  if (hosted && newsletterUrl) return <div className="signup-card hosted-signup"><p className="eyebrow">A SEAT AT THE TABLE</p><h3>Good things are cooking.</h3><p>Get Lommi build notes, product news, and the next pre-order announcement in your inbox.</p><a className="button form-submit" href={newsletterUrl}>Sign up for updates <span aria-hidden="true">↗</span></a><p className="form-footnote">Continue to our email signup page, hosted by {newsletterProvider}. Free to join. Confirm your email to subscribe; unsubscribe anytime. <Link href="/privacy">Privacy policy</Link>.</p></div>;
+
+  if (!enabled) return <div className="signup-card closed-signup"><span className="small-orbit" aria-hidden="true">✳</span><p className="eyebrow">THE LOMMI LETTER</p><h3>A little future in your inbox.</h3><p>Product reveals, build notes, and news about the first pre-orders.</p><p className="signup-availability" role="status">Email signup is not open yet. We’re finishing setup.</p><p className="form-footnote">No email has been collected. Joining the list will be free and won’t reserve a unit.</p></div>;
 
   return <div className="signup-card">
     <Script id="turnstile" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" onReady={mountWidget} onError={() => setVerificationError('Verification could not load. Please reload or try another browser.')} />
-    {status === 'success' ? <div ref={result} tabIndex={-1} className="signup-result" role="status"><span className="small-orbit" aria-hidden="true">✓</span><h3>Check your inbox.</h3><p>{message}</p><p className="form-footnote">Check your spam folder too. If you previously unsubscribed, use our <a href={newsletterUrl}>subscription page</a> to choose to rejoin.</p></div> : <form onSubmit={submit} aria-label="Join Lommi early access">
-      <h3>Be there from the beginning.</h3>
+    {status === 'success' ? <div ref={result} tabIndex={-1} className="signup-result" role="status"><span className="small-orbit" aria-hidden="true">✓</span><h3>Check your inbox.</h3><p>{message}</p><p className="form-footnote">Check your spam folder too. If you previously unsubscribed, use our <a href={newsletterUrl}>subscription page</a> to choose to rejoin.</p><Link href="/pre-order" className="text-link">Explore the Lommi pre-order <span aria-hidden="true">↗</span></Link></div> : <form onSubmit={submit} aria-label="Sign up for Lommi updates">
+      <h3>{interest === 'preorder' ? 'Hear when pre-orders open.' : 'Good things are cooking.'}</h3>
       <label htmlFor="email">Email address</label><input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required disabled={status === 'busy'} />
       <label htmlFor="country">Where will you be cooking?</label><select id="country" name="country" defaultValue="" required disabled={status === 'busy'}><option value="" disabled>Select your country or region</option><option value="US">United States</option><option value="CA">Canada</option><option value="MX">Mexico</option><option value="OTHER">Somewhere else</option></select>
       <div className="honey" aria-hidden="true"><label htmlFor="website">Leave this empty</label><input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" /></div>
@@ -64,7 +66,7 @@ export function Waitlist({ enabled, siteKey, newsletterUrl }: Props) {
       <div ref={widget} className="verification" />
       {verificationError && <p className="form-error" role="alert">{verificationError}</p>}
       {status === 'error' && <div ref={result} tabIndex={-1} role="alert" className="form-error">{message}</div>}
-      <button className="button form-submit" type="submit" disabled={!token || status === 'busy'}>{status === 'busy' ? 'Sending…' : 'Join the early-access list'} <span aria-hidden="true">↗</span></button>
+      <button className="button form-submit" type="submit" disabled={!token || status === 'busy'}>{status === 'busy' ? 'Sending…' : interest === 'preorder' ? 'Notify me about pre-orders' : 'Sign up for updates'} <span aria-hidden="true">↗</span></button>
       <p className="form-footnote">We’ll email you a confirmation link. Joining is free and does not reserve a unit.</p>
     </form>}
   </div>;

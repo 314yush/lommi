@@ -1,40 +1,15 @@
-# Payment decision and future preorder flow
+# Lommi pre-order payments
 
-## Dodo does not fit the hardware sale
+The owner chose **Shopify**, an **India-based seller**, **US$119 paid in full**, and **6–8 weeks estimated delivery**. Follow [CONVERSION-SETUP.md](CONVERSION-SETUP.md) for the exact store, pre-order app, gateway, email-list and Vercel configuration.
 
-As checked November 30, 2026, Dodo's [Merchant Acceptance Policy](https://docs.dodopayments.com/miscellaneous/merchant-acceptance) excludes physical goods, including computer hardware and physical items bundled with digital delivery. It also excludes prelaunch offerings without immediate usable value. The phone-powered robot is still hardware, even if Lommi OS accompanies it. Do not describe a hardware deposit as a software membership to route around that restriction.
+The landing page stays on Vercel. `/pre-order` explains the offer, then hands off to the actual Shopify product page. Its pre-order app applies the selling plan before checkout. Shopify's pre-order selling plans do not support legacy cart permalinks, so the app does not construct a direct-to-cart shortcut. Shopify hosts payment confirmation and keeps the order record; no redirect parameter is treated as proof of payment.
 
-No Dodo SDK, deposit button or fake checkout is included. The first release collects a free confirmed email list. A future standalone software product would need a separate honest eligibility assessment; it does not make the robot order eligible.
+India is not currently supported by Shopify Payments. Shopify documents PayPal Express support for Indian merchants accepting USD purchases, and lists PayPal Express as compatible with pre-orders. Account verification and acceptance of the actual product and delivery window remain necessary. Other third-party gateways need explicit pre-order-app compatibility checks. Sources: [supported countries](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries), [PayPal India](https://help.shopify.com/en/manual/payments/paypal/paypal-india), [pre-orders](https://help.shopify.com/en/manual/products/purchase-options/pre-orders), [technical limitations](https://shopify.dev/docs/apps/build/purchase-options/deferred).
 
-## Later processor choice
+The full amount is collected at checkout after the customer reviews the offer. Do not hold a card authorization for the 6–8 week delivery interval. Orders, customer support, cancellations, refunds, shipping and fulfillment are managed in Shopify for this release. Buying does not automatically subscribe the customer to marketing.
 
-Standard [Stripe Checkout](https://docs.stripe.com/payments/checkout) is a candidate for a hosted hardware checkout, subject to the actual merchant country, business verification and approval for the specific preorder model. This is standard payment processing, not Stripe Managed Payments as merchant of record. Do not assume the availability of an account or that the processor takes on the seller's tax and fulfillment obligations.
+Shipping costs/destinations, taxes/duties, cancellation/refund terms, tested phone compatibility and public seller/support details still need to be finalized. There is no invented free-shipping offer, guaranteed arrival date, discount, or refund promise. The existing Shopify account and product must be verified before setting `PREORDERS_ENABLED=true`.
 
-Before implementation, establish the legal seller and merchant country, supported shipping regions, validated phone compatibility, hardware price, deposit or full-payment amount, taxes/shipping presentation, delivery estimate, cancellation and refund policy, support channel, and warranty/returns approach. Obtain processor approval for the actual lead time and product before collecting deposits.
+Dodo is unsuitable for this hardware sale: its [Merchant Acceptance Policy](https://docs.dodopayments.com/miscellaneous/merchant-acceptance) excludes physical goods, including hardware bundled with digital delivery, and prelaunch offerings without immediate usable value. Lommi OS does not make a robot purchase a digital-only sale.
 
-## Recommended staged offer
-
-Start with the free list and product updates. When a working prototype, manufacturing plan and realistic delivery window exist, invite confirmed subscribers to a clearly defined early batch. A founder price and a refundable deposit can be considered after margins, refund economics and processor rules are settled; neither is promised by the current website. Avoid fabricated countdowns, inventory numbers or shipping dates.
-
-## Implementation design for that phase
-
-1. Visitor reviews the real product, compatible phones, eligible shipping locations, exact amount due now, any later balance, delivery estimate and refund terms.
-2. Server creates a durable pending order, stores the terms version, and uses a server-owned product/price ID to create hosted checkout. Never trust a price supplied by the browser.
-3. Provider collects payment details; the application does not handle card data. Keep order email separate from optional marketing consent.
-4. A signature-verified webhook is authoritative for payment status. Store each event ID with a uniqueness constraint, make transitions idempotent, and handle retries and out-of-order events.
-5. Record an order as paid only after verifying the appropriate successful-payment event, currency, amount and matching checkout/order identifiers. An immediate checkout redirect is not proof of payment; asynchronous methods need their final success event.
-6. Confirmation page reads the server's order state using an unguessable, access-controlled lookup. If the webhook is pending, display pending. Send one transactional receipt/order confirmation per transition.
-7. Provide a support and cancellation path, record refunds, and process refund/dispute webhooks. Reconcile orders with the provider regularly.
-8. If using a deposit, reconfirm shipping details and collect the balance through a separate authorized checkout when the product is ready. Do not silently charge an undisclosed balance.
-
-Use a durable SQL database for orders, payment events and fulfillment state at that stage. There is no need to introduce that database for today's email waitlist. Test success, cancellation, duplicate events, payment failure, delayed payment, refund, wrong amount/currency and a lost browser redirect before enabling live mode. Source: [Stripe fulfillment guidance](https://docs.stripe.com/checkout/fulfillment).
-
-## Open decisions
-
-- Merchant country and legal seller.
-- Production device, phone support, connection method and price.
-- Shipping regions and credible delivery window.
-- Free list → invitation → refundable deposit versus full preorder.
-- Exact cancellation, refund, balance, tax and shipping terms.
-
-These decisions block paid checkout, not publishing the informational site or preparing its email integration.
+No payment SDK, secret key or custom order database is required for this hosted-product flow. Before adding custom fulfillment or order emails later, implement durable order state, signature-verified webhooks, unique event IDs, idempotency, refund/dispute handling, and reconciliation. Test in the provider's supported test mode, not with unapproved real charges.

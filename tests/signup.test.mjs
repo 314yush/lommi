@@ -33,6 +33,21 @@ test('preview deployments and production test keys cannot collect signups',()=>{
 test('email normalization preserves alias and dot identity',()=>{
   assert.equal(validateSignup(valid).email,'first.last+kitchen@example.com');
 });
+test('hosted signup can open without API credentials while the collection API remains closed', async()=>{
+  const hostedEnv={...env,WAITLIST_MODE:'hosted',BUTTONDOWN_API_KEY:'',TURNSTILE_SITE_KEY:'',TURNSTILE_SECRET_KEY:''};
+  const cfg=publicConfig(hostedEnv);
+  assert.equal(cfg.available,true);assert.equal(cfg.hosted,true);assert.equal(cfg.enabled,false);
+  assert.equal(cfg.newsletterUrl,'https://buttondown.com/lommi-test');
+  const deps=services();assert.equal((await handleSignup(request(),hostedEnv,deps)).status,503);assert.equal(deps.calls.length,0);
+  assert.equal(publicConfig({...hostedEnv,WAITLIST_ENABLED:'false'}).available,false);
+  assert.equal(publicConfig({...hostedEnv,VERCEL_ENV:'preview'}).available,false);
+});
+test('signup interest is validated and saved separately from any purchase', async()=>{
+  assert.equal(validateSignup(valid).interest,'updates');
+  assert.throws(()=>validateSignup({...valid,interest:'paid'}),/interest/i);
+  const deps=services();const r=await handleSignup(request({...valid,interest:'preorder'}),env,deps);
+  assert.equal(r.status,202);assert.equal(JSON.parse(deps.calls[1].init.body).metadata.interest,'preorder');
+});
 for(const email of ['bad','a b@example.com','a\n@example.com','a@@example.com','.a@example.com','a..b@example.com','a@localhost','<b>@example.com','x'.repeat(65)+'@example.com']){
   test(`rejects malformed email ${JSON.stringify(email)}`,()=>assert.throws(()=>validateSignup({...valid,email}),/email/i));
 }
@@ -93,4 +108,15 @@ test('network failures do not leak secrets or create fake success',async()=>{
 });
 test('non-Vercel forwarded headers are never sent as trusted client IP',async()=>{
   const deps=services();await handleSignup(request(),{...env,VERCEL:undefined},deps);assert.equal('ip_address' in JSON.parse(deps.calls[1].init.body),false);
+});
+
+ test('Shopify signup uses only the configured store page and needs no email API key', async()=>{
+  const shopifyEnv={...env,WAITLIST_MODE:'shopify',SHOPIFY_STORE_DOMAIN:'test-lommi.myshopify.com',SHOPIFY_SIGNUP_PAGE_HANDLE:'lommi-updates',BUTTONDOWN_USERNAME:'',BUTTONDOWN_API_KEY:'',TURNSTILE_SITE_KEY:'',TURNSTILE_SECRET_KEY:''};
+  const cfg=publicConfig(shopifyEnv);
+  assert.equal(cfg.available,true);assert.equal(cfg.enabled,false);assert.equal(cfg.hosted,true);
+  assert.equal(cfg.newsletterProvider,'Shopify');assert.equal(cfg.newsletterUrl,'https://test-lommi.myshopify.com/pages/lommi-updates');
+  const deps=services();assert.equal((await handleSignup(request(),shopifyEnv,deps)).status,503);assert.equal(deps.calls.length,0);
+  assert.equal(publicConfig({...shopifyEnv,SHOPIFY_STORE_DOMAIN:'test-lommi.myshopify.com.evil.example'}).available,false);
+  assert.equal(publicConfig({...shopifyEnv,SHOPIFY_SIGNUP_PAGE_HANDLE:'../products/lommi'}).available,false);
+  assert.equal(publicConfig({...shopifyEnv,VERCEL_ENV:'preview'}).available,false);
 });

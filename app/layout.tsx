@@ -8,10 +8,10 @@ const mono = localFont({ src: '../public/fonts/IBMPlexMono-Regular.ttf', variabl
 export const dynamic = 'force-dynamic';
 
 export function generateMetadata(): Metadata {
-  const { origin, enabled } = publicConfig();
+  const { origin, available } = publicConfig();
   const title = 'Lommi — Good food. Better company.';
   const description = 'Meet the kitchen companion we’re building. Your phone, a robotic arm, and Lommi OS: thoughtful cooking guidance, music, and a clearer picture of every meal.';
-  const index = enabled && process.env.VERCEL_ENV !== 'preview';
+  const index = available && process.env.VERCEL_ENV !== 'preview';
   return { title: { default: title, template: '%s · Lommi' }, description,
     ...(origin ? { metadataBase: new URL(origin), alternates: { canonical: '/' } } : {}),
     robots: { index, follow: index },

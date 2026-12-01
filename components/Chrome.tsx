@@ -4,7 +4,7 @@ export function Header() {
   return <header className="site-header wrap">
     <Link href="/" className="brand" aria-label="Lommi home"><img src="/brand/lommi-lockup-forest.svg" width="150" height="42" alt="lommi" /></Link>
     <nav aria-label="Main navigation"><Link href="/#companion">The companion</Link><Link href="/#lommi-os">Lommi OS</Link><Link href="/#questions">Questions</Link></nav>
-    <Link className="button button-small" href="/#early-access">Get early access <span aria-hidden="true">↗</span></Link>
+    <div className="header-actions"><Link className="header-signup" href="/signup">Sign up</Link><Link className="button button-small" href="/pre-order">Pre-order Lommi <span aria-hidden="true">↗</span></Link></div>
   </header>;
 }
 

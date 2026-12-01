@@ -8,7 +8,7 @@ India is not currently supported by Shopify Payments. Shopify documents PayPal E
 
 The full amount is collected at checkout after the customer reviews the offer. Do not hold a card authorization for the 6–8 week delivery interval. Orders, customer support, cancellations, refunds, shipping and fulfillment are managed in Shopify for this release. Buying does not automatically subscribe the customer to marketing.
 
-Shipping costs/destinations, taxes/duties, cancellation/refund terms, tested phone compatibility and public seller/support details still need to be finalized. There is no invented free-shipping offer, guaranteed arrival date, discount, or refund promise. The existing Shopify account and product must be verified before setting `PREORDERS_ENABLED=true`.
+Shipping costs/destinations, taxes/duties, cancellation/refund terms, tested phone compatibility and public seller/support details still need to be finalized. There is no invented free-shipping offer, guaranteed arrival date, discount, or refund promise. The connected Shopify account exists, but its currency is still INR and its catalog is empty. The product and payment setup must be completed and verified before setting `PREORDERS_ENABLED=true`.
 
 Dodo is unsuitable for this hardware sale: its [Merchant Acceptance Policy](https://docs.dodopayments.com/miscellaneous/merchant-acceptance) excludes physical goods, including hardware bundled with digital delivery, and prelaunch offerings without immediate usable value. Lommi OS does not make a robot purchase a digital-only sale.
 

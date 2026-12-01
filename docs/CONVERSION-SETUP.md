@@ -7,7 +7,7 @@ Confirmed by the owner on December 1, 2026:
 - Seller operates from **India**; intended first audience is North America.
 - **Shopify** for commerce. The Vercel landing page stays in place.
 
-There are no connected Shopify or payment accounts yet. The storefront and hosted form must be created and configured before the website can take orders or collect emails. Never interpret a successful build as a live signup/payment test.
+Shopify is now connected: `bivm7g-0g.myshopify.com`. The store was verified empty and currently uses INR. Currency must change to USD before entering 119 as the product price. The product, hosted form, and payment setup remain unfinished. See [SHOPIFY-PRODUCT.md](SHOPIFY-PRODUCT.md) for the prepared copy and exact offer. Never interpret a successful build as a live signup/payment test.
 
 ## One store, two visitor paths
 

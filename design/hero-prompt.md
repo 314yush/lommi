@@ -1,0 +1,9 @@
+# Hero asset provenance
+
+`public/images/lommi-phone-kitchen.webp` is a concept render, generated November 30, 2026 and converted to WebP without changing the composition. The source image is retained outside the repository. It is not a photograph of a manufactured or validated device.
+
+The founder clarified that the camera head is a user-supplied phone connected to the robot. This edit replaced the earlier dedicated camera pod with a phone mount. The site labels the render and does not promise phone support, connection protocol or charging behavior.
+
+## Image edit prompt
+
+Edit this kitchen hero product concept photograph. Critical product correction: the end of the robot's articulated arm holds the USER'S NORMAL SMARTPHONE in a slim secure phone clamp. Remove the dedicated rounded camera head entirely. Replace it with a clearly recognizable thin modern smartphone in portrait orientation attached to the arm by a simple minimal ivory mount, screen angled toward the person at left and camera able to view the food. The phone must visually read as a real phone with flat glass screen and slim metallic edges, no robotic camera pod at all. Show enough of its front display for a very restrained dark forest interface with one softly glowing warm green orb and tiny minimal marks, no illegible text. Keep the whole phone fully visible and generously within frame. Preserve the beautiful warm photorealistic cream-and-sage kitchen, sunlight, composition, human hands chopping vegetables at left, original robot ivory base and two-joint ivory arm, logo, rounded industrial design. The main body, arm and attached phone must form one coherent believable physical product. The phone should be proportionate as a typical 6-inch phone, the base should feel compact countertop appliance size. No second camera head, no floating phone, no detached pieces. Premium soothing optimistic product photography. Wide 3:2 composition.
